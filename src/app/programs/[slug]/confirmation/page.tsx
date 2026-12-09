@@ -15,17 +15,19 @@ export function generateStaticParams() {
 }
 
 /**
- * PLACEHOLDER. Figma (1050:15076) shows these exact values. The order number,
- * customer name, activation date and the wallet/self split are sample data —
- * they must come from the order the payment provider confirmed. Only the
+ * PLACEHOLDER. Figma Sep26 (1363:73651) shows these exact values. The order
+ * number, customer name, activation date and the amount paid are sample data
+ * — they must come from the order the payment provider confirmed. Only the
  * programme name is real, read from the catalog.
+ *
+ * Note `paid` is ₹8,000, which is not any programme's price; Figma has not
+ * tied this screen to a product. Left as the design has it.
  */
 const SAMPLE_ORDER = {
   id: "#56123295",
   user: "Monica Addepalli",
   activation: "30th July, 2026",
-  paidByWallet: "1,000",
-  paidByUser: "8,000",
+  paid: "8,000",
 };
 
 export default async function ConfirmationPage({
@@ -84,18 +86,23 @@ export default async function ConfirmationPage({
       <main className="flex flex-1 flex-col gap-xl px-xl pt-3xl pb-32 xl:flex-none xl:p-none">
         <div className="flex flex-col gap-[0.625rem]">
           <div className="flex w-full flex-col items-center justify-center gap-md">
-            {/* The rotated green squircle, with the tick knocked out of a
-                white disc so the badge colour reads through it. Figma layers
-                a Lottie still here, but that asset exports as a blank frame. */}
+            {/* The rotated squircle, with the tick knocked out of a white
+                disc so the badge colour reads through it. Figma layers a
+                Lottie still here, but that asset exports as a blank frame.
+
+                Sep26 recoloured the badge green -> brand blue; the shape is
+                untouched, so figma-assets/success-badge.svg differs from the
+                Jan25 export by its fill alone. */}
             <span className="relative grid size-16 place-items-center">
               <IconSuccessBadge className="h-[54.4px] w-[54.933px] shrink-0" />
               <IconCheckmarkCircle02 className="absolute size-8 text-base-white" />
             </span>
-            <p className="m-title-l-semibold text-textcolor-green-600">
+            {/* Sep26 also drops the green from the heading. */}
+            <p className="m-title-l-semibold text-textcolor-grey-900-primary">
               Payment Completed
             </p>
             <p className="m-body-s-regular w-full text-center text-textcolor-grey-700-secondary">
-              It will take 7-8 days to activate the membership
+              It will take 2-3 days to activate the membership
             </p>
           </div>
 
@@ -121,22 +128,17 @@ export default async function ConfirmationPage({
           </dl>
         </div>
 
-        {[
-          { label: "Paid using corporate wallet", amount: SAMPLE_ORDER.paidByWallet },
-          { label: "Paid by You", amount: SAMPLE_ORDER.paidByUser },
-        ].map((line) => (
-          <p
-            key={line.label}
-            className="flex w-full items-center justify-between rounded-md bg-brand-blue-25 p-lg"
-          >
-            <span className="m-title-m-medium text-textcolor-grey-700-secondary">
-              {line.label}
-            </span>
-            <span className="m-title-m-semibold text-textcolor-grey-900-primary">
-              ₹ {line.amount}
-            </span>
-          </p>
-        ))}
+        {/* One row since Sep26. The corporate wallet split — a second row
+            reading "Paid using corporate wallet" — is gone from the design,
+            so the whole amount is the customer's. */}
+        <p className="flex w-full items-center justify-between rounded-md bg-brand-blue-25 p-lg">
+          <span className="m-title-m-medium text-textcolor-grey-700-secondary">
+            Paid by You
+          </span>
+          <span className="m-title-m-semibold text-textcolor-grey-900-primary">
+            ₹ {SAMPLE_ORDER.paid}
+          </span>
+        </p>
       </main>
 
       <div className="sticky bottom-0 flex w-full flex-col items-center justify-center bg-base-white p-xl shadow-elevation-3 xl:static xl:p-none xl:shadow-none">

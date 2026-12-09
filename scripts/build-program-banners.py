@@ -28,7 +28,18 @@ SRC = os.path.join(ROOT, ".figma-ref", "programs")
 FONTS = os.path.join(ROOT, ".figma-ref", "fonts")
 OUT = os.path.join(ROOT, "public", "programs")
 
-SCALE = 3
+# Supersampling factor. 3 covers a banner shown at its authored size on a 3x
+# screen, which is every card banner and any details banner that has a real
+# desktop export to switch to at 1280.
+#
+# A details banner WITHOUT one is stretched from its authored 328 into the
+# 1152 desktop box — 3.51x — so on a 2x screen it needs 7.02x to stay sharp,
+# and at 3 it arrives 2.34x short. Those banners set `scale=7` below. It is
+# worth saying plainly that this makes them sharp, not correct: the artwork
+# is still a 2.93 composition in a 5.12 box. Only a desktop export fixes the
+# shape; this fixes the softness.
+DEFAULT_SCALE = 3
+SCALE = DEFAULT_SCALE   # the factor the build in progress is using
 # All the geometry below is authored against the card banner's 312px width.
 # The details page (1053:10613) reuses the same artwork at 328x112, which
 # Figma produces by multiplying every value by 328/312 — so a single unit
@@ -116,13 +127,22 @@ BANNERS = [
     # pre-Sep26 centre of 52.56 x 328/312 = 55.26, and 56 - 55.26 = 0.74. The
     # other two are derived the same way rather than guessed: FITPASS centres
     # at 53 (its logo has no tier label beside it), giving 56 - 55.72 = 0.28.
+    # Cult Pro keeps the default 3: it has details-cult-pro-web.webp, so this
+    # file is only ever shown at its authored 328.
     dict(out="details-cult-pro.webp", theme="cyan", art="cult",
          logo="cultfit-logo.png", logo_w=66.722, logo_h=25.121,
          tier="Pro", offset=0.74, size=(328, 112), angle=-64.9257573026741),
+    # FITPASS went back to the default when details-fitpass-web.webp arrived:
+    # like Cult Pro, this file is now only ever shown at its authored 328, so
+    # the 7 it briefly carried was paying 134KB for pixels nothing reads.
     dict(out="details-fitpass.webp", theme="pink", art="fitpass",
          logo="fitpass-logo.png", logo_w=102.292, logo_h=16,
          tier=None, offset=0.28, size=(328, 112), angle=-64.9257573026741),
-    dict(out="details-cult-elite.webp", theme="purple", art="cult",
+    # Cult Elite is the one left without a desktop export, so the 1280 page
+    # still stretches it and it keeps the 7. photo-cult.png is only 705 wide
+    # against the 1334 that costs, so its photo stays about as soft as it is;
+    # the panel, type and logo sharpen.
+    dict(out="details-cult-elite.webp", theme="purple", art="cult", scale=7,
          logo="cultfit-logo.png", logo_w=66.722, logo_h=25.121,
          tier="Elite", offset=0.74, size=(328, 112), angle=-64.9257573026741),
 ]
@@ -211,7 +231,8 @@ def draw_line(canvas, text, font, left, line_top, line_height, fill):
 
 
 def build(spec):
-    global _UNIT
+    global _UNIT, SCALE
+    SCALE = spec.get("scale", DEFAULT_SCALE)
     theme = THEMES[spec["theme"]]
     c100, c25 = hex_rgb(theme["c100"]), hex_rgb(theme["c25"])
     art = ART[spec["art"]]

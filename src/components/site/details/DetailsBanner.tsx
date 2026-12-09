@@ -33,7 +33,13 @@ export function DetailsBanner({ details }: { details: ProgramDetails }) {
       alt={banner.alt}
       width={984}
       height={336}
-      sizes="328px"
+      /* THIS MUST TRACK THE CLASSES BELOW. It read a flat "328px", which is
+         the mobile box — so at 1280, where the same element is 1152 wide,
+         the browser sized its pick for 328 and chose a 750w candidate for a
+         2304-device-pixel slot. Note the symptom is easy to misread:
+         `naturalWidth` reports 328 there, because Chrome density-corrects it
+         against `sizes`; the bitmap really was 750 wide. */
+      sizes="(min-width: 1280px) 1152px, 328px"
       /* `loading="eager"` rather than `priority`. Both keep the banner off
          the lazy queue, but `priority` also emits a <link rel="preload"> for
          this mobile variant, and that preload fires even when the desktop

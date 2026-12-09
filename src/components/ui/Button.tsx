@@ -12,10 +12,14 @@ import Link from "next/link";
  * measurements arrive rather than a silent fallback.
  *
  * Measured against the listing card's nodes:
- *   md  95x40  — 16 (px-xl)  + ~63 label + 16; 8 + 2 + 20 + 2 + 8
- *   xl  112x48 — 20 (px-2xl) + ~72 label + 20; 12 + 24 + 12
- * Both use radius-md: the xl node's corner profile measures 6.5-9, which at
- * the render's scale cannot be told apart from the 8 that md uses.
+ *   md  95x40  — 16 (px-xl)  + ~63 label + 16; 8 + 2 + 20 + 2 + 8; radius-md
+ *   xl  112x48 — 20 (px-2xl) + ~72 label + 20; 12 + 24 + 12;      radius-lg
+ *
+ * xl's radius was radius-md until Sep26. That was a guess, and it is worth
+ * keeping on the record: the only xl node available then was a render whose
+ * corner profile measured 6.5-9, and 8 — md's radius — was the nearest
+ * token. Node 1413:11376, the desktop Spotlight card's CTA, states it
+ * outright as radius-lg. It is 10, and the guess was 2px short.
  */
 
 type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
@@ -23,7 +27,7 @@ type ButtonHierarchy = "primary" | "secondary" | "tertiary";
 
 const SIZES: Partial<Record<ButtonSize, string>> = {
   md: "px-xl py-md rounded-md",
-  xl: "px-2xl py-lg rounded-md",
+  xl: "px-2xl py-lg rounded-lg",
 };
 
 const LABEL_SIZES: Partial<Record<ButtonSize, string>> = {
@@ -35,8 +39,8 @@ const LABEL_SIZES: Partial<Record<ButtonSize, string>> = {
    instead of rendering a hidden twin per size. `xl:py-none` cancels md's
    extra 2px, which xl's taller line-height does not need. */
 const SIZES_AT_XL: Partial<Record<ButtonSize, string>> = {
-  md: "xl:px-xl xl:py-md",
-  xl: "xl:px-2xl xl:py-lg",
+  md: "xl:px-xl xl:py-md xl:rounded-md",
+  xl: "xl:px-2xl xl:py-lg xl:rounded-lg",
 };
 
 const LABEL_SIZES_AT_XL: Partial<Record<ButtonSize, string>> = {

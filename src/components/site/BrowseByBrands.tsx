@@ -12,12 +12,10 @@ type Brand = {
    placeholders (several tiles are still called "fitpass"/"fitelo"), so this
    list follows the rendered artwork, not the layer names. */
 const BRANDS: Brand[] = [
-  { name: "cult.fit", logo: { src: "/brands/cultfit.webp", width: 69, height: 26 } },
   { name: "FITPASS", logo: { src: "/brands/fitpass.webp", width: 103, height: 16 } },
+  { name: "cult.fit", logo: { src: "/brands/cultfit.webp", width: 69, height: 26 } },
   { name: "FITTR", logo: { src: "/brands/fittr.webp", width: 80, height: 14 } },
   { name: "MediBuddy" },
-  { name: "Fitelo", logo: { src: "/brands/fitelo.webp", width: 65, height: 16 } },
-  { name: "shyft", logo: { src: "/brands/shyft.webp", width: 45, height: 18 } },
   { name: "PHILIPS", logo: { src: "/brands/philips.webp", width: 76, height: 14 } },
 ];
 
@@ -53,13 +51,12 @@ export function BrowseByBrands() {
       </h2>
 
       {/* Two 158px tiles plus a 12px gap fill the 328px grid exactly, so
-          wrapping reproduces the design's four rows without hardcoding them —
-          the seventh tile falls onto its own row.
+          wrapping reproduces the design's three rows without hardcoding them —
+          the fifth tile falls onto its own row.
 
-          The same holds at 1280: five 180.94 tiles and four 24px gaps come to
-          1000.7 in the 1152 content box, while six would need 1205.6, so the
-          row breaks after five and the last two wrap, exactly as the design
-          shows. Neither count is written down anywhere. */}
+          At 1280 all five sit on one line: five 180.94 tiles and four 24px
+          gaps come to 1000.7 in the 1152 content box. Sep26 cut the list from
+          seven to five, which is what removed the second desktop row. */}
       <ul className="flex flex-wrap gap-lg xl:gap-3xl">
         {BRANDS.map((brand) => (
           <li

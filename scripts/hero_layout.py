@@ -2,164 +2,137 @@
 """
 The animated header's static layout, transcribed from Figma.
 
-Source: node 1208:3049 "Header/ Animated", 360x395. Every box below comes
-from the `left`/`top`/`w`/`h` of `get_design_context`'s generated markup.
+Source: "Health Verse Revamp_Sep26", node 1398:19481 "Header/ Animated",
+360x190 — the header as the Sep26 landing page (1398:19477) embeds it. Every
+box below comes from the `left`/`top`/`w`/`h` of `get_design_context`'s
+generated markup.
 
-DO NOT take positions from `get_metadata`. It disagrees with the rendered
-frame for 14 of the 16 objects and for all four tags, each by 6-56px on one
-axis. Three independent checks say the code export is the correct one:
+There is a near-identical standalone node, 1418:12730, at 360x201 with a 127
+ring. It is NOT this frame: it draws no nav, and its artwork sits ~5px lower
+throughout. This file follows the one the page actually uses.
 
-  * Each `objects N` group box in get_metadata is exactly the union of its
-    children's code-export boxes, and is NOT the union of their get_metadata
-    boxes — several children fall outside their own parent.
-  * Measuring the coloured pixels in Figma's PNG render of the frame puts
-    object1.1's ball at y 85..157 and the GENUINE tag at y 162..212, which
-    match the code export (83.5..160.4 and 161..213.2) and not get_metadata
-    (100.4..177.3 and 167.2..219.4).
-  * The two objects the two sources agree on are the two that never looked
-    wrong on screen.
+WHAT SEP26 CHANGED, against the Jan25 frame this replaced:
 
-Sizes, rotations and colours come from `get_design_context` too, so only the
-origins were ever in doubt.
+  * The four coloured tag chips are gone, and with them their motion. The
+    ring and the four proof lines keep the same 16s tracks, unchanged to the
+    millisecond — `get_motion_context` on this node returns the same numbers
+    hero_motion.py already held.
+  * The ring shrank 180 -> 106. Figma now exports it as a real SVG, so the
+    three circles below are transcribed rather than derived, which finally
+    pins down the stroke opacities that were previously read off a
+    contrast-boosted screenshot. They came out at exactly the 7% / 14% / 35%
+    that was assumed.
+  * The hero word is no longer animated or a bare noun: it is a static block
+    reading "Welcome to" over "Health-verse", and it dropped 44px -> 32px.
+  * The proof copy is all new.
+  * The frame gained 24px bottom corners.
 
-Two coordinate conventions need unpicking before the numbers are usable:
+THE STATUS BAR. This node's Top Nav is 28px of device status bar over the
+nav row, the same arrangement Jan25 had. Jan25 subtracted those 28px from
+every y (TOP_INSET) and shortened the frame to match, because a web page
+cannot draw a real status bar. Sep26 does NOT: the frame is kept at its full
+190 and the artwork at its authored y, on instruction. The nav row is still
+drawn at the top of the frame rather than 28px down, so it sits where the
+status bar would have been and the artwork keeps Figma's spacing below it.
 
-  * A rotated node's box is its AXIS-ALIGNED BOUNDING BOX, so it is larger
-    than the node itself. `unrotate()` recovers the true size; the node's
-    centre is the bounding box's centre either way. Boxes are therefore
-    stored as-exported and converted to (centre, true size) pairs.
-
-  * The frame's top 28px is a device status bar. Header.tsx already omits its
-    equivalent, on the grounds that a web page cannot draw a real status bar
-    and a mocked one misleads on a device. The same applies here, so every y
-    is shifted up by TOP_INSET and the rendered frame is 360x237.
+Sep26 now has a desktop frame too (1417:12231), so hero_layout_web.py is a
+transcription rather than a reconstruction and no longer derives anything
+from these numbers. hero_layout_jan25.py, which existed only to feed that
+derivation, has been deleted.
 """
 
 import math
 
 FRAME_WIDTH = 360
-TOP_INSET = 28          # device status bar, not rendered
-FRAME_HEIGHT = 265 - TOP_INSET
+TOP_INSET = 0           # this node has no status bar; kept so place() reads the same
+FRAME_HEIGHT = 190
 
-# Figma: brand-blue/Gradients - Brand/Dark/900 -> 700 (45deg).
-# Verified against the exported raster: its bottom-left pixel is #002869 and
-# its top-right #004EB5, matching brand-blue/900 and /700 to within the 1/255
-# the PNG round-trip costs. The midpoint sample (#003B8F vs #003C90 computed)
-# confirms Figma interpolates in sRGB, not oklab.
+# Figma: the frame's own rounded corners, radius-4xl.
+BOTTOM_RADIUS = 24
+
+# Figma: brand-blue/Gradients - Brand/Dark/900 -> 700 (45deg) — the same fill
+# as Jan25. Re-verified against this node's exported raster: bottom-left
+# samples #00296B and top-right #014EB4, matching brand-blue/900 and /700 to
+# within the 1/255 the PNG round-trip costs.
 BACKGROUND = {
     "angle": 45,
     "from": ("brand-blue/900", "#00296a"),
     "to": ("brand-blue/700", "#004fb6"),
 }
 
-# Figma: node 1208:3053, transcribed from the exported ring.svg.
-# Measured off the 265 frame: the outer circle spans x 88.5..272 and
-# y 73..252, so ~180 across, centred on (180, 162). Scaled uniformly from the
-# 292 original by 0.616438. This is the least certain figure on the page — the
-# strokes are 7-14% white, so it came from a contrast-boosted screenshot
-# rather than the node.
+# Figma: node 1398:19482, transcribed from the exported ring.svg. Placed at
+# left 127 and `top: calc(50% + 26px)` with a -50% translate, so its centre
+# sits at y = 190/2 + 26 = 121 and the box starts at 68. Centred
+# horizontally: 127 + 106/2 = 180. It clears the bottom edge at 174.
 RING = {
-    "box": (90, 72, 180, 180),      # x, y, w, h — unrotated
-    "outer": {"r": 87.2729, "stroke_width": 5.4545, "opacity": 0.07},
-    "inner": {"r": 71.0458, "stroke_width": 0.8182, "opacity": 0.14},
-    "dot": {"cx": 90.0000, "cy": 2.7273, "r": 2.7273, "opacity": 0.35},
+    "box": (127.0, 68.0, 106, 106),
+    "outer": {"r": 51.3939, "stroke_width": 3.21212, "opacity": 0.07},
+    "inner": {"r": 41.8379, "stroke_width": 0.481818, "opacity": 0.14},
+    "dot": {"cx": 52.9987, "cy": 1.60606, "r": 1.60606, "opacity": 0.35},
 }
 
-
-HERO_WORD = {
-    "box": (75, 159, 209, 48),
-    "text": "programs",
-    # Figma: 0px 4px 0px #1b1b1b, 0px 10px 18px rgba(0,0,0,0.35)
+# Figma: node 1398:19490 — a centred column with NO gap between the lines;
+# the word's own 43.2px leading is the whole of the spacing. The word is
+# 32px at leading 1.35 and -0.96px tracking, which is Jan25's 44/48/-1.32
+# scaled down: both are -0.03em. .hero-word-bold carries those metrics.
+TITLE = {
+    "box": (43, 75.5, 273, 63.2),   # 20 + 43.2, no gap
+    "gap": 0,
+    "welcome": "Welcome to",        # M-Title/M-semibold, 14/20
+    "word": "Health-verse",         # Lexend Deca Bold 32/43.2, tracking -0.96
     "shadow": "0 4px 0 #1b1b1b, 0 10px 18px rgb(0 0 0 / 0.35)",
 }
 
-# Each tag is rotated -2 degrees, so `box` is the bounding box and the true
-# size comes out of unrotate(). Figma variable names carry the design file's
-# own deprecation markers; `colors/yellow (deprecated)/100` is the live value.
-# Tags 2-4 are exported centred, as `left-[calc(50%-0.27px)]` against a
-# -translate-x-1/2; those resolve to the lefts below on the 360px frame.
-TAG_ROTATION = -2
-TAGS = [
-    {"id": "1", "node": "1208:3171", "text": "GENUINE",
-     "box": (90, 100, 179.49694640934467, 52.18408887088299),
-     "token": "yellow-100", "figma": "colors/yellow/100"},
-    {"id": "2", "node": "1208:3156", "text": "AFFORDABLE",
-     "box": (64, 99, 231.46527011692524, 53.99886263906956),
-     "token": "success-100", "figma": "colors/success/100"},
-    {"id": "3", "node": "1208:3140", "text": "EASY-PAY",
-     "box": (90, 99, 179.49694640934467, 52.18408887088299),
-     "token": "warning-100", "figma": "colors/warning/100"},
-    {"id": "4", "node": "1208:3125", "text": "TRUSTED",
-     "box": (93, 100, 174.4999922066927, 52.00959139317274),
-     "token": "pink-100", "figma": "colors/pink/100"},
-]
-
-# Unrotated text nodes, so `box` is exact. Each pairs with the tag of the same
-# index: "GENUINE programs / Directly from cult.fit, FITPASS and more".
+# Figma: nodes 1418:12738 / 12737 / 12736 / 12735, in phase order. Each is
+# `whitespace-nowrap` at `left: calc(50% - Npx)`, i.e. centred on the frame,
+# so they are stored full-width and centred rather than at Figma's computed
+# left — the same shape WEB_PROOFS already uses, and it cannot drift if the
+# rendered text measures a hair wider than Figma's N.
 #
-# The y values are the 395-frame originals shifted up by PROOF_SHIFT. Figma's
-# 265 frame does not show the proof lines, so this is the one position on the
-# page that is derived rather than transcribed — see PROOF_SHIFT below.
-# How far the proof lines move with the frame. The hero word went from y 228
-# to y 159 when the frame shrank to 265, so the proofs take the same -69 and
-# Figma's own 18px gap between a word and its proof line survives untouched.
-# Derived, not transcribed: the 265 frame does not draw these lines at all,
-# and the alternative was inventing a y. Replace with the real value if the
-# design grows one.
-PROOF_SHIFT = -69
+# Figma's own lefts, as the cross-check: 19, 102, 114, 123, which are
+# 180 - half of 322, 156, 132 and 114.
+#
+# THE ONE FIGURE THAT IS NOT THE CODE EXPORT'S. 152 is by instruction.
+# Figma disagrees with itself here: get_design_context puts all four at
+# 143.5, while get_metadata and the Figma inspector read ~153. The gap is
+# almost exactly the +8 these lines carry as their entry offset — 143.5 + 8
+# = 151.5 — so the two sources are likely the resting and the entry position
+# of the same node. 152 is taken as given; set this to 143.5 to follow the
+# code export instead, which would sit the lines 8.5px higher.
+#
+# CAUTION: this is the AUTHORED y. Proof 2 is the one whose motion track
+# plateaus at -8 rather than 0, so it comes to rest 8px above the other
+# three. Setting all four to 152 does not change that.
+PROOF_Y = 152
+
+# hero_motion's proof 2 track holds at y = -8 while the rest hold at 0, so
+# proof 2 comes to rest at PROOF_Y - 8. Jan25 compensated by authoring that
+# node 8px lower; Sep26 does not, and the instruction to put all four at 152
+# was about the authored y. Set this to 8 to line all four up on screen.
+PROOF_2_COMPENSATION = 0
 
 PROOFS = [
-    {"id": "1", "node": "1208:3111", "box": (39, 295 + PROOF_SHIFT, 282, 20),
-     "text": "Directly from cult.fit, FITPASS and more"},
-    {"id": "2", "node": "1208:3098", "box": (132, 302 + PROOF_SHIFT, 96, 20),
-     "text": "at best prices"},
-    {"id": "3", "node": "1208:3085", "box": (71, 294 + PROOF_SHIFT, 217, 20),
-     "text": "pay with UPI, card and wallets"},
-    {"id": "4", "node": "1208:3072", "box": (81, 294 + PROOF_SHIFT, 197, 20),
-     "text": "over 12,000+ already joined"},
+    {"id": "1", "text": "Buy Fitpass, Cultfit and many more programs",
+     "box": (0, PROOF_Y, FRAME_WIDTH, 20)},
+    {"id": "2", "text": "at unbelievable prices",
+     "box": (0, PROOF_Y + PROOF_2_COMPENSATION, FRAME_WIDTH, 20)},
+    {"id": "3", "text": "exclusively for you",
+     "box": (0, PROOF_Y, FRAME_WIDTH, 20)},
+    {"id": "4", "text": "with MediBuddy",
+     "box": (0, PROOF_Y, FRAME_WIDTH, 20)},
 ]
 
-# The sixteen floating objects were removed when the header shrank to 265:
-# at that height there is no room for them to fly in and settle without
-# colliding with the tag and the word. The sprite WebPs stay in public/hero —
-# regenerating them needs the Figma sheets, which the MCP quota makes
-# expensive to re-fetch — and scripts/extract-hero-objects.py still builds
-# them if the objects ever come back.
+# Jan25's sixteen floating objects were removed with the 265 reframe and have
+# not come back.
 OBJECTS: list[dict] = []
-OBJECT_GROUPS: dict[str, tuple] = {}
-
-
-def check_groups(tolerance=0.01):
-    """Each group box must be the union of its children's boxes.
-
-    Kept, and kept passing trivially, because it is what caught get_metadata
-    disagreeing with the render for 14 of the 16 objects. If objects return,
-    restore OBJECT_GROUPS and this guards them again.
-    """
-    problems = []
-    for phase, (gx, gy, gw, gh) in OBJECT_GROUPS.items():
-        members = [o for o in OBJECTS if o["id"].startswith(f"{phase}-")]
-        if not members:
-            continue
-        x0 = min(o["box"][0] for o in members)
-        y0 = min(o["box"][1] for o in members)
-        x1 = max(o["box"][0] + o["box"][2] for o in members)
-        y1 = max(o["box"][1] + o["box"][3] for o in members)
-        for label, got, want in (("left", x0, gx), ("top", y0, gy),
-                                 ("right", x1, gx + gw), ("bottom", y1, gy + gh)):
-            if abs(got - want) > tolerance:
-                problems.append(
-                    f"objects {phase}: {label} is {got:.3f}, group says {want:.3f}")
-    return problems
 
 
 def unrotate(box, degrees):
     """Recover a node's true size from its axis-aligned bounding box.
 
-    Rotating a w x h box by theta gives a bounding box of
-        W = w|cos| + h|sin|,  H = w|sin| + h|cos|
-    which is a 2x2 system in w and h. It is singular only at 45 degrees,
-    where the two equations coincide; no node here is anywhere near that.
+    Nothing in the Sep26 frame is rotated, so this only ever runs with
+    degrees=0; it is kept because place() shares its signature with the
+    Jan25 module and the web one.
     """
     _x, _y, bw, bh = box
     c, s = abs(math.cos(math.radians(degrees))), abs(math.sin(math.radians(degrees)))
@@ -170,55 +143,73 @@ def unrotate(box, degrees):
 
 
 def place(box, degrees=0.0):
-    """Return (left, top, width, height) for a node, in rendered coordinates.
-
-    `left`/`top` address the node's UNROTATED box, centred where Figma centres
-    it, so CSS can apply the rotation about the default centre origin.
-    """
+    """Return (left, top, width, height) for a node, in rendered coordinates."""
     x, y, bw, bh = box
     w, h = unrotate(box, degrees) if degrees else (bw, bh)
     cx, cy = x + bw / 2, y + bh / 2 - TOP_INSET
     return cx - w / 2, cy - h / 2, w, h
 
 
-def sprite_crop(name, sheet_width, sheet_height):
-    """Convert a CSS background-size/position pair into a pixel crop box."""
-    _sheet, (w_pct, h_pct), (left_pct, top_pct) = SPRITES[name]
-    # scale = rendered sheet px per source px, identical on both axes in
-    # principle; Figma rounds them apart slightly, so each axis uses its own.
-    x = -left_pct / w_pct * sheet_width
-    y = -top_pct / h_pct * sheet_height
-    w = 100 / w_pct * sheet_width
-    h = 100 / h_pct * sheet_height
-    return x, y, w, h
+def check():
+    """Fail the build if the frame stops hanging together.
+
+    The ring is deliberately NOT required to fit: at 190 it reaches past the
+    bottom edge and the header clips it, which is the frame's own behaviour
+    rather than a fault. What must hold is that it stays centred and that the
+    text stays readable and on screen. notes() reports the rest.
+    """
+    problems = []
+
+    rx, ry, rw, rh = place(RING["box"])
+    if abs(rw - rh) > 1e-6:
+        problems.append(f"ring must be square, got {rw}x{rh}")
+    if abs((rx + rw / 2) - FRAME_WIDTH / 2) > 0.51:
+        problems.append(f"ring is not centred: cx {rx + rw / 2}")
+    if not 0 <= ry + rh / 2 <= FRAME_HEIGHT:
+        problems.append(f"ring centre is outside the frame: cy {ry + rh / 2}")
+
+    tx, ty, tw, _th = place(TITLE["box"])
+    if abs((tx + tw / 2) - FRAME_WIDTH / 2) > 0.51:
+        problems.append(f"title block is not centred: cx {tx + tw / 2}")
+
+    for proof in PROOFS:
+        _x, y, _w, h = place(proof["box"])
+        # A proof riding over "Welcome to" would be unreadable; overlapping
+        # the word's line box below it is only the leading, and is fine.
+        if y < ty + 20:
+            problems.append(f"proof {proof['id']} rides over the title's first line")
+        # -8 is the deepest any proof travels on its way out.
+        if y - 8 < 0 or y + h > FRAME_HEIGHT:
+            problems.append(f"proof {proof['id']} leaves the frame")
+
+    return problems
 
 
-def icon_render_size():
-    """Largest (w, h) each sprite is drawn at, so rasters are sized once."""
-    sizes = {}
-    for obj in OBJECTS:
-        _l, _t, w, h = place(obj["box"], obj["rest_rotation"])
-        prev = sizes.get(obj["icon"], (0, 0))
-        sizes[obj["icon"]] = (max(prev[0], w), max(prev[1], h))
-    return sizes
+def notes():
+    """Facts worth stating out loud, none of them failures."""
+    out = []
+    _rx, ry, _rw, rh = place(RING["box"])
+    clipped = (ry + rh) - FRAME_HEIGHT
+    if clipped > 0:
+        out.append(f"ring is clipped {clipped:g}px at the bottom edge")
+
+    _tx, ty, _tw, th = place(TITLE["box"])
+    overlap = (ty + th) - (PROOF_Y)
+    if overlap > 0:
+        out.append(f"hero word's line box overlaps the proof line by {overlap:g}px "
+                   "(leading, not glyphs — but its text-shadow reaches into it)")
+
+    if PROOF_2_COMPENSATION == 0:
+        out.append(f"proof 2 rests at {PROOF_Y - 8:g}, 8px above the other three")
+    return out
 
 
 if __name__ == "__main__":
-    print(f"frame {FRAME_WIDTH}x{FRAME_HEIGHT} (status bar {TOP_INSET}px omitted)\n")
-    issues = check_groups()
-    print("group union check:", "ok" if not issues else "FAILED")
+    issues = check()
+    print(f"{FRAME_WIDTH}x{FRAME_HEIGHT} frame, ring {RING['box'][2]}, "
+          f"{len(PROOFS)} proof lines at y {PROOF_Y}")
+    for line in notes():
+        print("  note:", line)
     for line in issues:
-        print("  ", line)
-    print()
-    print("tags")
-    for tag in TAGS:
-        l, t, w, h = place(tag["box"], TAG_ROTATION)
-        print(f"  {tag['text']:<11} {w:7.2f}x{h:<6.2f} at ({l:6.2f}, {t:6.2f})")
-    print("\nobjects")
-    for obj in OBJECTS:
-        l, t, w, h = place(obj["box"], obj["rest_rotation"])
-        print(f"  {obj['id']:<4} {obj['icon']:<10} {w:6.2f}x{h:<6.2f} "
-              f"at ({l:7.2f}, {t:7.2f})  rest {obj['rest_rotation']:+8.3f} deg")
-    print("\nsprite rasters at 3x largest use")
-    for name, (w, h) in sorted(icon_render_size().items()):
-        print(f"  {name:<10} {w:6.2f}x{h:<6.2f} -> {round(w * 3)}x{round(h * 3)}")
+        print("  FAIL", line)
+    raise SystemExit(1 if issues else 0)

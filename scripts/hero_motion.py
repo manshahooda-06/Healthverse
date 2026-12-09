@@ -74,39 +74,46 @@ TRACKS = {
               ["linear", "easeOut", "linear", "easeIn", "linear"]),
     }),
 
-    # --- tags ---------------------------------------------------------------
-    "1208:3171": ("tag 1", "tag", {
-        "opacity": ([0, 1, 1, 0, 0], [0, 0.0075, 0.2325, 0.2475, 1], "linear"),
-        "scaleY": ([0, 0.96, 1.1, 1, 1, 0, 0],
-                   [0, 0.0175, 0.0219, 0.035, 0.2325, 0.2475, 1],
-                   [(0.5, 0, 0.5, 1), "easeOut", (0.5, 0, 0.5, 1), "linear", "easeIn", "linear"]),
-    }),
-    "1208:3156": ("tag 2", "tag", {
-        "opacity": ([0, 0, 1, 1, 0, 0], [0, 0.2475, 0.255, 0.4913, 0.4975, 1], "linear"),
-        "scaleY": ([0, 0, 1.1, 1, 1, 0, 0],
-                   [0, 0.255, 0.2694, 0.2825, 0.4825, 0.4975, 1],
-                   ["linear", "easeOut", "easeInOut", "linear", "easeIn", "linear"]),
-    }),
-    "1208:3140": ("tag 3", "tag", {
-        "opacity": ([0, 0, 1, 1, 0, 0], [0, 0.4975, 0.505, 0.7413, 0.7475, 1],
-                    ["linear", "linear", "linear", (0.5, 0, 0.5, 1), "linear"]),
-        "scaleY": ([0, 0, 1.1, 1, 1, 0, 0],
-                   [0, 0.4975, 0.5194, 0.5325, 0.7325, 0.7475, 1],
-                   ["linear", "easeOut", "easeInOut", "linear", "easeIn", "linear"]),
-    }),
-    "1208:3125": ("tag 4", "tag", {
-        "opacity": ([0, 0, 1, 1, 0, 0], [0, 0.7475, 0.755, 0.9913, 0.9975, 1], "linear"),
-        "scaleY": ([0, 0, 1.1, 1, 1, 0, 0],
-                   [0, 0.7475, 0.7694, 0.7825, 0.9825, 0.9975, 1],
-                   ["linear", "easeOut", "easeInOut", "linear", "easeIn", "linear"]),
-    }),
-
-    # The sixteen object tracks were removed with the objects themselves
-    # when the header shrank to 265. Their keyframes were the bulk of
-    # hero-animation.css; what remains is the ring, four tags and four
-    # proof lines. Figma's own motion data for the objects is recoverable
-    # from get_motion_context on 1208:3049 if they ever return.
+    # The sixteen object tracks went with the objects when the header shrank
+    # to 265, and the four tag tracks went with the chips when Sep26 redrew
+    # both frames — get_motion_context on 1398:19481 and on 1417:12231
+    # returns a ring and four proof lines and nothing else. What remains is
+    # the ring and the proofs, at two travel distances. Figma's own data for
+    # the tags is recoverable from 1208:3049 if they ever return.
 }
+
+
+# --- the same four proofs, at 1152 ------------------------------------------
+# Figma node 1417:12231 animates the desktop proof lines on identical times
+# and easings, with the travel scaled: 8 -> 9.2 and 16 -> 18.4. That factor
+# is the same 1.15 the desktop proof type carries (14 -> 16.1, 20 -> 23), so
+# the tracks are DERIVED rather than transcribed a second time — the two
+# cannot drift apart, and a change to a mobile time reaches both.
+WEB_PROOF_SCALE = 1.15
+
+#: Desktop node ids, by the mobile track they correspond to.
+WEB_PROOF_NODES = {
+    "proof 1": "1417:12239",
+    "proof 2": "1417:12238",
+    "proof 3": "1417:12237",
+    "proof 4": "1417:12236",
+}
+
+
+def _web_proof_tracks():
+    out = {}
+    for name, node in WEB_PROOF_NODES.items():
+        _mobile_name, _role, props = next(
+            entry for entry in TRACKS.values() if entry[0] == name)
+        values, times, eases = props["y"]
+        out[node] = (name.replace("proof", "web proof"), "proof", {
+            "opacity": props["opacity"],
+            "y": ([round(v * WEB_PROOF_SCALE, 4) for v in values], times, eases),
+        })
+    return out
+
+
+TRACKS.update(_web_proof_tracks())
 
 
 def validate():

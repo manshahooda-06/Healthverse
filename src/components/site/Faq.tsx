@@ -9,34 +9,42 @@ type FaqEntry = {
 };
 
 /**
- * PLACEHOLDER — replace before launch.
+ * Real copy, supplied by the business — this list is no longer the Figma
+ * placeholder. Both the questions and the answers were replaced wholesale:
+ * the five in the design were policy questions with no agreed answers, and
+ * four of them carried an "[Answer copy pending]" marker.
  *
- * Only the first answer exists in the design. The other four are awaiting
- * copy and are marked below rather than invented: they are statements of
- * MediBuddy policy (refunds, cancellation, corporate wallet, checkup
- * preparation) that have to come from the business, not from a guess.
+ * Two of the retired questions are worth remembering, because the product
+ * moved under them: "Can I use my corporate wallet as a mode of payment?"
+ * went when Sep26 removed the corporate wallet from the confirmation screen,
+ * and the activation question is now answered per programme in its own Terms
+ * and Conditions rather than once here.
  */
-const ANSWER_PENDING = "[Answer copy pending]";
-
 const FAQS: FaqEntry[] = [
   {
-    question:
-      "How long does it take to activate the subscription after payment?",
+    question: "Is MediBuddy an official partner of these brands?",
     answer:
-      "Yes, you can try us for free for 30 days. If you want, we'll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.",
-  },
-  { question: "What is the refund policy?", answer: ANSWER_PENDING },
-  {
-    question: "Can I use my corporate wallet as a mode of payment?",
-    answer: ANSWER_PENDING,
+      "Yes. Every program here is offered with our partner brands, such as cult.fit and FITPASS, and you get the same plan you'd buy from them directly.",
   },
   {
-    question: "What if I want to cancel my subscription?",
-    answer: ANSWER_PENDING,
+    question: "How soon will my plan start?",
+    answer:
+      "It depends on the program. You'll find the activation time in that program's Terms & Conditions. We'll let you know as soon as your plan is active.",
   },
   {
-    question: "What should I do before a Health Checkup?",
-    answer: ANSWER_PENDING,
+    question: "Can I get a refund?",
+    answer:
+      "Payments can't be refunded once made, unless the program's Terms & Conditions say otherwise.",
+  },
+  {
+    question: "How do I use my plan after it's active?",
+    answer:
+      "Use the partner's app with the same phone number you used to buy the plan.",
+  },
+  {
+    question: "Is the price final?",
+    answer:
+      "Yes. The price you see includes all taxes, and there are no extra charges at checkout.",
   },
 ];
 

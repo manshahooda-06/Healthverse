@@ -27,6 +27,12 @@
  *
  * The asset's right-hand columns overflow the 102px card and are clipped by
  * `overflow-clip`, as in the design.
+ *
+ * SEP26 (node 1422:41254) repainted the squares from cyan to brand-blue/50.
+ * The geometry is untouched, and the alpha channel already carried both the
+ * 40% opacity and the antialiased edges — so the asset was recoloured in
+ * place by replacing RGB and keeping alpha, rather than re-exported and
+ * re-measured. The placement figures above therefore still hold.
  */
 export const STEP_PATTERN = {
   src: "/how-it-works/step-pattern.webp",

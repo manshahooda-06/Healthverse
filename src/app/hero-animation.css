@@ -81,79 +81,76 @@
   100% { translate: 0px -8px; }
 }
 
-/* tag 1 — Figma 1208:3171 (tag) */
-@keyframes hv-tag-1-opacity {
+/* web proof 1 — Figma 1417:12239 (proof) */
+@keyframes hv-web-proof-1-opacity {
   0% { opacity: 0; }
-  0.75% { opacity: 1; }
-  23.25% { opacity: 1; }
-  24.75% { opacity: 0; }
+  1.25% { opacity: 0; }
+  3.5% { opacity: 1; }
+  23.25% { opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  24.5% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes hv-tag-1-scaley {
-  0% { scale: 1 0; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
-  1.75% { scale: 1 0.96; animation-timing-function: ease-out; }
-  2.19% { scale: 1 1.1; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
-  3.5% { scale: 1 1; }
-  23.25% { scale: 1 1; animation-timing-function: ease-in; }
-  24.75% { scale: 1 0; }
-  100% { scale: 1 0; }
+@keyframes hv-web-proof-1-translate {
+  0% { translate: 0px 9.2px; }
+  1.25% { translate: 0px 9.2px; animation-timing-function: ease-out; }
+  3.5% { translate: 0px 0px; }
+  23.25% { translate: 0px 0px; }
+  24.5% { translate: 0px -9.2px; }
+  100% { translate: 0px -9.2px; }
 }
 
-/* tag 2 — Figma 1208:3156 (tag) */
-@keyframes hv-tag-2-opacity {
+/* web proof 2 — Figma 1417:12238 (proof) */
+@keyframes hv-web-proof-2-opacity {
   0% { opacity: 0; }
-  24.75% { opacity: 0; }
-  25.5% { opacity: 1; }
-  49.13% { opacity: 1; }
-  49.75% { opacity: 0; }
+  26% { opacity: 0; }
+  28.25% { opacity: 1; }
+  48.25% { opacity: 1; }
+  49.5% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes hv-tag-2-scaley {
-  0% { scale: 1 0; }
-  25.5% { scale: 1 0; animation-timing-function: ease-out; }
-  26.94% { scale: 1 1.1; animation-timing-function: ease-in-out; }
-  28.25% { scale: 1 1; }
-  48.25% { scale: 1 1; animation-timing-function: ease-in; }
-  49.75% { scale: 1 0; }
-  100% { scale: 1 0; }
+@keyframes hv-web-proof-2-translate {
+  0% { translate: 0px 0px; }
+  26% { translate: 0px 0px; animation-timing-function: ease-out; }
+  28.25% { translate: 0px -9.2px; }
+  48.25% { translate: 0px -9.2px; animation-timing-function: ease-in; }
+  49.5% { translate: 0px -18.4px; }
+  100% { translate: 0px -18.4px; }
 }
 
-/* tag 3 — Figma 1208:3140 (tag) */
-@keyframes hv-tag-3-opacity {
+/* web proof 3 — Figma 1417:12237 (proof) */
+@keyframes hv-web-proof-3-opacity {
   0% { opacity: 0; }
-  49.75% { opacity: 0; }
-  50.5% { opacity: 1; }
-  74.13% { opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
-  74.75% { opacity: 0; }
+  51% { opacity: 0; }
+  53.25% { opacity: 1; }
+  73.25% { opacity: 1; }
+  74.5% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes hv-tag-3-scaley {
-  0% { scale: 1 0; }
-  49.75% { scale: 1 0; animation-timing-function: ease-out; }
-  51.94% { scale: 1 1.1; animation-timing-function: ease-in-out; }
-  53.25% { scale: 1 1; }
-  73.25% { scale: 1 1; animation-timing-function: ease-in; }
-  74.75% { scale: 1 0; }
-  100% { scale: 1 0; }
+@keyframes hv-web-proof-3-translate {
+  0% { translate: 0px 9.2px; }
+  51% { translate: 0px 9.2px; animation-timing-function: ease-out; }
+  53.25% { translate: 0px 0px; }
+  73.25% { translate: 0px 0px; animation-timing-function: ease-in; }
+  74.5% { translate: 0px -9.2px; }
+  100% { translate: 0px -9.2px; }
 }
 
-/* tag 4 — Figma 1208:3125 (tag) */
-@keyframes hv-tag-4-opacity {
+/* web proof 4 — Figma 1417:12236 (proof) */
+@keyframes hv-web-proof-4-opacity {
   0% { opacity: 0; }
-  74.75% { opacity: 0; }
-  75.5% { opacity: 1; }
-  99.13% { opacity: 1; }
-  99.75% { opacity: 0; }
+  76% { opacity: 0; }
+  78.25% { opacity: 1; }
+  98.25% { opacity: 1; }
+  99.5% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes hv-tag-4-scaley {
-  0% { scale: 1 0; }
-  74.75% { scale: 1 0; animation-timing-function: ease-out; }
-  76.94% { scale: 1 1.1; animation-timing-function: ease-in-out; }
-  78.25% { scale: 1 1; }
-  98.25% { scale: 1 1; animation-timing-function: ease-in; }
-  99.75% { scale: 1 0; }
-  100% { scale: 1 0; }
+@keyframes hv-web-proof-4-translate {
+  0% { translate: 0px 9.2px; }
+  76% { translate: 0px 9.2px; animation-timing-function: ease-out; }
+  78.25% { translate: 0px 0px; }
+  98.25% { translate: 0px 0px; animation-timing-function: ease-in; }
+  99.5% { translate: 0px -9.2px; }
+  100% { translate: 0px -9.2px; }
 }
 
 /* Element hooks. Each node drives one CSS property per
@@ -192,31 +189,31 @@
   opacity: 0;
 }
 
-.hv-tag-1 {
+.hv-web-proof-1 {
   animation:
-    hv-tag-1-opacity 16s linear infinite,
-    hv-tag-1-scaley 16s linear infinite;
+    hv-web-proof-1-opacity 16s linear infinite,
+    hv-web-proof-1-translate 16s linear infinite;
   opacity: 0;
 }
 
-.hv-tag-2 {
+.hv-web-proof-2 {
   animation:
-    hv-tag-2-opacity 16s linear infinite,
-    hv-tag-2-scaley 16s linear infinite;
+    hv-web-proof-2-opacity 16s linear infinite,
+    hv-web-proof-2-translate 16s linear infinite;
   opacity: 0;
 }
 
-.hv-tag-3 {
+.hv-web-proof-3 {
   animation:
-    hv-tag-3-opacity 16s linear infinite,
-    hv-tag-3-scaley 16s linear infinite;
+    hv-web-proof-3-opacity 16s linear infinite,
+    hv-web-proof-3-translate 16s linear infinite;
   opacity: 0;
 }
 
-.hv-tag-4 {
+.hv-web-proof-4 {
   animation:
-    hv-tag-4-opacity 16s linear infinite,
-    hv-tag-4-scaley 16s linear infinite;
+    hv-web-proof-4-opacity 16s linear infinite,
+    hv-web-proof-4-translate 16s linear infinite;
   opacity: 0;
 }
 
@@ -230,8 +227,8 @@
   .hv-proof-2 { animation-name: none; opacity: 0; }
   .hv-proof-3 { animation-name: none; opacity: 0; }
   .hv-proof-4 { animation-name: none; opacity: 0; }
-  .hv-tag-1 { animation-name: none; opacity: 1; scale: 1 1; }
-  .hv-tag-2 { animation-name: none; opacity: 0; }
-  .hv-tag-3 { animation-name: none; opacity: 0; }
-  .hv-tag-4 { animation-name: none; opacity: 0; }
+  .hv-web-proof-1 { animation-name: none; opacity: 0; }
+  .hv-web-proof-2 { animation-name: none; opacity: 0; }
+  .hv-web-proof-3 { animation-name: none; opacity: 0; }
+  .hv-web-proof-4 { animation-name: none; opacity: 0; }
 }

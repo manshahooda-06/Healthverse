@@ -4,20 +4,32 @@ type FooterProps = {
 };
 
 /**
- * Footer — Figma node 1050:6958 at 360x176; 1152x160 at 1280.
+ * Footer — Figma Sep26 node 1413:11226 at 360x140; 1152x160 at 1280.
  *
- * Both frames pad 16 horizontally and 40 vertically; only the gap (12 -> 24)
- * and the two Lora sizes change. At 1280 the 1152 is the content box itself,
- * which the padded layout already hands it, so no width is set here.
+ * Sep26 changed two things on the 360 frame:
  *
- * The background is the `creatives-banners/Cyan/Gradient Surface` style: the
- * same cyan stops the program card banners use, at this frame's own angle.
- * Written as a plain CSS gradient, which interpolates in sRGB and so matches
- * Figma by default — the hero needs an explicit `/srgb` only because it uses
- * Tailwind's bg-linear utility, which would otherwise blend in oklab.
+ *   * the surface went from `creatives-banners/Cyan/Gradient Surface` to a
+ *     plain left-to-right brand ramp, brand/50 -> brand/25;
+ *   * the second line stopped being Lora. It is now Lexend Deca at 14/20
+ *     medium, where it used to match the heading's 18/28 serif. That is what
+ *     takes the frame from 176 to 140: 40 + 28 + 12 + 20 + 40.
+ *
+ * BOTH NOW APPLY AT 1280 TOO, by instruction rather than from a frame — Sep26
+ * redrew the landing page at 360 only, and the desktop footer is still the
+ * older node (1363:79051). Holding them below xl had left the footer blue on
+ * one breakpoint and cyan on the other, which was never going to be right.
+ *
+ * What did NOT follow is the copy's SIZE. It is 14/20 at both widths now,
+ * sitting under a heading that still steps 18 -> 32, so the two are further
+ * apart at 1280 than any frame has shown. Only the heading keeps an xl step;
+ * if the desktop copy should scale with it, this is the line to change.
+ *
+ * The gradient is a plain CSS gradient, which interpolates in sRGB and so
+ * matches Figma by default — the hero needs an explicit `in srgb` only
+ * because Tailwind's bg-linear utility would otherwise blend in oklab.
  *
  * The 32px gap above the footer is a margin rather than padding, so the
- * gradient starts below it instead of filling it.
+ * surface starts below it instead of filling it.
  */
 export function Footer({
   heading = "Healthverse",
@@ -28,13 +40,13 @@ export function Footer({
       className="mt-4xl flex flex-col gap-lg px-xl py-5xl xl:gap-3xl"
       style={{
         backgroundImage:
-          "linear-gradient(-71.90291370259925deg, var(--color-cyan-100) 2.4747%, var(--color-cyan-25) 49.776%) ",
+          "linear-gradient(to right, var(--color-brand-blue-50), var(--color-brand-blue-25))",
       }}
     >
       <p className="marketing-display-xs-semibold text-textcolor-grey-900-primary xl:marketing-display-lg-semibold">
         {heading}
       </p>
-      <p className="marketing-display-xs-regular text-textcolor-grey-700-secondary xl:marketing-display-md-regular">
+      <p className="m-title-m-medium text-textcolor-grey-700-secondary">
         {copy}
       </p>
     </footer>

@@ -23,7 +23,7 @@ const STEPS: Step[] = [
   },
   {
     label: "STEP 2",
-    description: "Choose from the best of the best offers",
+    description: "Choose the program that suits you",
     Icon: IconCouponPercent,
     iconLabel: "Offers",
   },
@@ -51,7 +51,25 @@ const TILE_W_XL = 268;
    than scaled by a guessed factor; a desktop export would settle it. */
 const MOTIF_OVERHANG = 1;
 
-/** How It Works — Figma node 1050:6818; desktop tiles measured at 1280. */
+/**
+ * How It Works — Figma Sep26 node 1422:41254; desktop tiles measured at 1280.
+ *
+ * Sep26 recoloured the cards cyan -> blue and changed nothing else: the copy,
+ * the three icons, the 102px box, its 8/12 padding and the corner motif's
+ * geometry are all as they were. Three things moved, each onto an exact
+ * token:
+ *
+ *   card stroke   creatives-banners/cyan-surface #e9fafd -> brand-blue/50  #e2f0ff
+ *   icon          creatives-banners/cyan-tag     #1ca6c1 -> brand-blue/500 #1f7df8
+ *   corner motif  the same squares, repainted    #e8fafc -> brand-blue/50  #e2f0ff
+ *
+ * The icons needed no re-export: build-figma-icons.py already strips their
+ * fill to currentColor, so the colour is this call site's to set. The motif
+ * is a raster, so it was repainted in place — see the constants file.
+ *
+ * The card also gains an explicit white fill, which the design states and
+ * which only shows if the section ever sits on a tint.
+ */
 export function HowItWorks() {
   return (
     <section
@@ -75,7 +93,7 @@ export function HowItWorks() {
             /* Inset ring, not a border: Figma draws the stroke inside the
                frame, so a border would eat 2px of the 102px box and wrap the
                description onto an extra line. */
-            className="relative flex w-[102px] shrink-0 flex-col gap-xl overflow-clip rounded-md px-md py-lg inset-ring-1 inset-ring-creatives-banners-cyan-surface xl:w-[268px] xl:p-xl"
+            className="relative flex w-[102px] shrink-0 flex-col gap-xl overflow-clip rounded-md bg-base-white px-md py-lg inset-ring-1 inset-ring-brand-blue-50 xl:w-[268px] xl:p-xl"
           >
             <span
               aria-hidden
@@ -96,7 +114,7 @@ export function HowItWorks() {
             />
 
             <Icon
-              className="relative size-8 shrink-0 text-creatives-banners-cyan-tag"
+              className="relative size-8 shrink-0 text-brand-blue-500"
               label={iconLabel}
             />
 

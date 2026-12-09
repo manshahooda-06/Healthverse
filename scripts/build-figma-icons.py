@@ -41,6 +41,8 @@ TOKENED = {
     "#0F7A48": "--color-textcolor-green-700",
     "#F1F7FF": "--color-brand-blue-25",
     "#004FB6": "--color-brand-blue-700",
+    # Sep26 recoloured the payment-success badge from green to brand blue.
+    "#0066DC": "--color-brand-blue-600",
 }
 
 BOX = 24.0  # every header icon box, in px

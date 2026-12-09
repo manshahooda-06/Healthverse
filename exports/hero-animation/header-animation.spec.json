@@ -1,0 +1,675 @@
+{
+  "name": "Healthverse animated header",
+  "source": {
+    "figmaFile": "Health Verse Revamp_Jan25",
+    "mobile": {
+      "node": "1208:3049",
+      "frame": "Header/ Animated",
+      "note": "transcribed; Figma's frame is 360x395 and the top 28px status bar is not rendered"
+    },
+    "web": {
+      "frame": "header/ animation-web",
+      "note": "reconstructed from Figma's render \u2014 see scripts/hero_layout_web.py for which figures are measurement-backed and which are assumed"
+    }
+  },
+  "loopSeconds": 16,
+  "background": {
+    "css": "linear-gradient(45deg in srgb, #00296a 0%, #004fb6 100%)",
+    "angleDeg": 45,
+    "from": "brand-blue/900 #00296a",
+    "to": "brand-blue/700 #004fb6"
+  },
+  "conventions": {
+    "y": "a delta from the layer's own position, in px, not an absolute coordinate",
+    "scaleY": "a multiplier about the layer's centre; the tags animate scaleY only",
+    "rotate": "absolute degrees",
+    "easings": "CSS timing functions; an array has one entry per segment, a 4-number array is a cubic-bezier"
+  },
+  "variants": {
+    "mobile": {
+      "frame": {
+        "width": 360,
+        "height": 237
+      },
+      "ring": {
+        "box": {
+          "x": 90.0,
+          "y": 44.0,
+          "width": 180,
+          "height": 180
+        },
+        "outer": {
+          "r": 87.2729,
+          "stroke_width": 5.4545,
+          "opacity": 0.07
+        },
+        "inner": {
+          "r": 71.0458,
+          "stroke_width": 0.8182,
+          "opacity": 0.14
+        },
+        "dot": {
+          "cx": 90.0,
+          "cy": 2.7273,
+          "r": 2.7273,
+          "opacity": 0.35
+        },
+        "note": "stroke colour is white; opacities are fractions"
+      },
+      "heroWord": {
+        "x": 75,
+        "y": 131,
+        "width": 209,
+        "height": 48,
+        "text": "programs",
+        "textShadow": "0 4px 0 #1b1b1b, 0 10px 18px rgb(0 0 0 / 0.35)"
+      },
+      "tagRotationDeg": -2,
+      "tags": [
+        {
+          "x": 90.7344,
+          "y": 75.0781,
+          "width": 178,
+          "height": 46
+        },
+        {
+          "x": 64.7188,
+          "y": 74.9844,
+          "width": 230,
+          "height": 46
+        },
+        {
+          "x": 90.7344,
+          "y": 74.0781,
+          "width": 178,
+          "height": 46
+        },
+        {
+          "x": 93.75,
+          "y": 75,
+          "width": 173,
+          "height": 46
+        }
+      ],
+      "proofs": [
+        {
+          "x": 39,
+          "y": 198,
+          "width": 282,
+          "height": 20
+        },
+        {
+          "x": 132,
+          "y": 205,
+          "width": 96,
+          "height": 20
+        },
+        {
+          "x": 71,
+          "y": 197,
+          "width": 217,
+          "height": 20
+        },
+        {
+          "x": 81,
+          "y": 197,
+          "width": 197,
+          "height": 20
+        }
+      ]
+    },
+    "web": {
+      "frame": {
+        "width": 1152,
+        "height": 380
+      },
+      "ring": {
+        "box": {
+          "x": 352.0,
+          "y": 30.0,
+          "width": 320,
+          "height": 320
+        },
+        "outer": {
+          "r": 155.15182222222222,
+          "stroke_width": 9.69688888888889,
+          "opacity": 0.07
+        },
+        "inner": {
+          "r": 126.30364444444444,
+          "stroke_width": 1.4545777777777777,
+          "opacity": 0.14
+        },
+        "dot": {
+          "cx": 160.0,
+          "cy": 4.848533333333333,
+          "r": 4.848533333333333,
+          "opacity": 0.35
+        },
+        "note": "stroke colour is white; opacities are fractions"
+      },
+      "heroWord": {
+        "x": 433.5,
+        "y": 176,
+        "width": 285,
+        "height": 65,
+        "text": "programs",
+        "textShadow": "0 4px 0 #1b1b1b, 0 10px 18px rgb(0 0 0 / 0.35)"
+      },
+      "tagRotationDeg": -2,
+      "tags": [
+        {
+          "x": 464.75,
+          "y": 114.5,
+          "width": 222.5,
+          "height": 57.5
+        },
+        {
+          "x": 432.25,
+          "y": 114.5,
+          "width": 287.5,
+          "height": 57.5
+        },
+        {
+          "x": 464.75,
+          "y": 114.5,
+          "width": 222.5,
+          "height": 57.5
+        },
+        {
+          "x": 467.875,
+          "y": 114.5,
+          "width": 216.25,
+          "height": 57.5
+        }
+      ],
+      "proofs": [
+        {
+          "x": 0,
+          "y": 266,
+          "width": 1152,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 274,
+          "width": 1152,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 266,
+          "width": 1152,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 266,
+          "width": 1152,
+          "height": 24
+        }
+      ]
+    }
+  },
+  "motion": {
+    "Ring": {
+      "figmaNode": "1208:3053",
+      "role": "ring",
+      "properties": {
+        "rotate": {
+          "values": [
+            0,
+            360
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            1
+          ],
+          "easings": "linear"
+        }
+      }
+    },
+    "proof 1": {
+      "figmaNode": "1208:3111",
+      "role": "proof",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.0125,
+            0.035,
+            0.2325,
+            0.245,
+            1
+          ],
+          "easings": [
+            "linear",
+            "linear",
+            "linear",
+            [
+              0.5,
+              0,
+              0.5,
+              1
+            ],
+            "linear"
+          ]
+        },
+        "y": {
+          "values": [
+            8,
+            8,
+            0,
+            0,
+            -8,
+            -8
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.0125,
+            0.035,
+            0.2325,
+            0.245,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "linear",
+            "linear",
+            "linear"
+          ]
+        }
+      }
+    },
+    "proof 2": {
+      "figmaNode": "1208:3098",
+      "role": "proof",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.26,
+            0.2825,
+            0.4825,
+            0.495,
+            1
+          ],
+          "easings": "linear"
+        },
+        "y": {
+          "values": [
+            0,
+            0,
+            -8,
+            -8,
+            -16,
+            -16
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.26,
+            0.2825,
+            0.4825,
+            0.495,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "proof 3": {
+      "figmaNode": "1208:3085",
+      "role": "proof",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.51,
+            0.5325,
+            0.7325,
+            0.745,
+            1
+          ],
+          "easings": "linear"
+        },
+        "y": {
+          "values": [
+            8,
+            8,
+            0,
+            0,
+            -8,
+            -8
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.51,
+            0.5325,
+            0.7325,
+            0.745,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "proof 4": {
+      "figmaNode": "1208:3072",
+      "role": "proof",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.76,
+            0.7825,
+            0.9825,
+            0.995,
+            1
+          ],
+          "easings": "linear"
+        },
+        "y": {
+          "values": [
+            8,
+            8,
+            0,
+            0,
+            -8,
+            -8
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.76,
+            0.7825,
+            0.9825,
+            0.995,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "tag 1": {
+      "figmaNode": "1208:3171",
+      "role": "tag",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.0075,
+            0.2325,
+            0.2475,
+            1
+          ],
+          "easings": "linear"
+        },
+        "scaleY": {
+          "values": [
+            0,
+            0.96,
+            1.1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.0175,
+            0.0219,
+            0.035,
+            0.2325,
+            0.2475,
+            1
+          ],
+          "easings": [
+            [
+              0.5,
+              0,
+              0.5,
+              1
+            ],
+            "easeOut",
+            [
+              0.5,
+              0,
+              0.5,
+              1
+            ],
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "tag 2": {
+      "figmaNode": "1208:3156",
+      "role": "tag",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.2475,
+            0.255,
+            0.4913,
+            0.4975,
+            1
+          ],
+          "easings": "linear"
+        },
+        "scaleY": {
+          "values": [
+            0,
+            0,
+            1.1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.255,
+            0.2694,
+            0.2825,
+            0.4825,
+            0.4975,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "easeInOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "tag 3": {
+      "figmaNode": "1208:3140",
+      "role": "tag",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.4975,
+            0.505,
+            0.7413,
+            0.7475,
+            1
+          ],
+          "easings": [
+            "linear",
+            "linear",
+            "linear",
+            [
+              0.5,
+              0,
+              0.5,
+              1
+            ],
+            "linear"
+          ]
+        },
+        "scaleY": {
+          "values": [
+            0,
+            0,
+            1.1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.4975,
+            0.5194,
+            0.5325,
+            0.7325,
+            0.7475,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "easeInOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    },
+    "tag 4": {
+      "figmaNode": "1208:3125",
+      "role": "tag",
+      "properties": {
+        "opacity": {
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.7475,
+            0.755,
+            0.9913,
+            0.9975,
+            1
+          ],
+          "easings": "linear"
+        },
+        "scaleY": {
+          "values": [
+            0,
+            0,
+            1.1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "timesAsFractionOfLoop": [
+            0,
+            0.7475,
+            0.7694,
+            0.7825,
+            0.9825,
+            0.9975,
+            1
+          ],
+          "easings": [
+            "linear",
+            "easeOut",
+            "easeInOut",
+            "linear",
+            "easeIn",
+            "linear"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -435,6 +435,27 @@
     letter-spacing: 0;
   }
 
+  /* Figma: Mobile/M-Title/L-regular — 16/24 */
+  .m-title-l-regular {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Figma: Mobile/M-Display/M-semibold — 28/40. Figma binds this style to
+     "Font Family/Font Family Display", which in this file resolves to Lexend
+     Deca, not Lora — the export names the face as `Lexend_Deca:SemiBold`. So
+     no family is declared and it inherits --font-sans. Do not read "display"
+     here as meaning the serif: the .marketing-display-* classes below are
+     the Lora ones. */
+  .m-display-m-semibold {
+    font-size: 1.75rem;
+    line-height: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
   /* Figma: Mobile/Caption/M-semibold — 12/18. Marketing scale. Note the 18px
      line height: M-Title/S-semibold is also 12px but leads at 20. */
   .caption-m-semibold {
@@ -488,12 +509,16 @@
      these names are ours, like .marketing-display-xs-* above. Both are
      Lexend Deca Bold, which no other style in this file uses. */
 
-  /* 44/48, tracking -1.32px — the "programs" word. */
+  /* 32/43.2, tracking -0.96px — the "Health-verse" word, Sep26 node
+     1398:19492. Figma sets leading as the unitless 1.35, which on 32px is
+     43.2. Jan25's "programs" was 44/48 at -1.32px; both are -0.03em, so this
+     is the same treatment scaled down, not a different one. Only the mobile
+     header uses this class — the 1280 frame has .hero-word-bold-web. */
   .hero-word-bold {
-    font-size: 2.75rem;
-    line-height: 3rem;
+    font-size: 2rem;
+    line-height: 2.7rem;
     font-weight: 700;
-    letter-spacing: -0.0825rem;
+    letter-spacing: -0.06rem;
   }
 
   /* 28/36, tracking 0.28px — the tag words. */
@@ -504,28 +529,41 @@
     letter-spacing: 0.0175rem;
   }
 
-  /* --- the same two styles in the 1152x380 web frame --------------------
-     Both are RECONSTRUCTED from Figma's render of `header/ animation-web`,
-     not read from the node — scripts/hero_layout_web.py records how. The
-     tracking is mobile's in em (-0.03 and 0.01), re-expressed at the larger
-     size, so the letterfit is unchanged. */
+  /* --- the 1152x283 web frame ------------------------------------------
+     TRANSCRIBED from Sep26 node 1417:12231. These were reconstructed off a
+     render until that frame existed, and the old estimate is worth keeping
+     on the record: it put the word's ink at 59.3px and rounded to the
+     nearest token, 60. Figma's own figure is 59.4 — the measurement was
+     right to a tenth of a pixel and the rounding was the error.
 
-  /* 60/65, tracking -1.8px. The measured ink implies 59.3px; 60 is the only
-     token in range and the 1.2% is left to Figma-vs-Chrome rasterising. */
+     .hero-tag-bold-web went with the tag chips, which Sep26 drops. */
+
+  /* 59.4/64.8, tracking -1.782px — Jan25's 44/48/-1.32 at exactly 1.35. */
   .hero-word-bold-web {
-    font-size: 3.75rem;
-    line-height: 4.0625rem;
+    font-size: 3.7125rem;
+    line-height: 4.05rem;
     font-weight: 700;
-    letter-spacing: -0.1125rem;
+    letter-spacing: -0.111375rem;
   }
 
-  /* 35/45, tracking 0.35px — a uniform 1.25x of the mobile tag, which two
-     independent measurements agree on. */
-  .hero-tag-bold-web {
-    font-size: 2.1875rem;
-    line-height: 2.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.021875rem;
+  /* 24/64.8, tracking -0.72px — the line above the word. That leading is
+     the WORD's, not this face's: Figma gives both lines the same 64.8 box
+     and positions them independently rather than stacking them, so the
+     glyphs sit where the frame puts them, not where 24/32 would. */
+  .hero-welcome-web {
+    font-size: 1.5rem;
+    line-height: 4.05rem;
+    font-weight: 600;
+    letter-spacing: -0.045rem;
+  }
+
+  /* 16.1/23 — the mobile proof line's 14/20 at 1.15, the same factor its
+     motion travel carries (8 -> 9.2). */
+  .hero-proof-web {
+    font-size: 1.00625rem;
+    line-height: 1.4375rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 }
 
