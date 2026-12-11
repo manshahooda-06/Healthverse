@@ -205,6 +205,9 @@ export function AnimatedHeader({
   );
 
   return (
+    /* On desktop the nav sits in its own 64px white row above the artwork;
+       on mobile it still overlays the artwork. */
+    <div className="relative w-(--container-frame) xl:w-full xl:pt-16">
     <header
       /* Sep26 rounds the mobile frame's bottom corners; the 1280 frame is
          square, so the radius is dropped at xl. */
@@ -232,6 +235,7 @@ export function AnimatedHeader({
           <li key={proof.id}>{proof.text}</li>
         ))}
       </ul>
+    </header>
 
       {/* --- navigation, above the artwork --------------------------------
           White on the gradient, and without the wallet the white header
@@ -242,7 +246,7 @@ export function AnimatedHeader({
           unchanged at both widths: the same 64px row over the artwork, which
           the mobile ring (top 68) and title (top 75.5) both clear, as does
           everything in the 283-tall desktop frame. */}
-      <nav className="absolute inset-x-0 top-0 flex h-16 items-center px-xl py-md">
+      <nav className="absolute inset-x-0 top-0 flex h-16 items-center px-xl py-md text-base-white xl:text-textcolor-grey-900-primary">
         <div className="flex items-center gap-md">
           <button
             type="button"
@@ -266,6 +270,6 @@ export function AnimatedHeader({
           )}
         </div>
       </nav>
-    </header>
+    </div>
   );
 }
