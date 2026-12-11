@@ -39,6 +39,9 @@ export function ProgramCard({
   taxNote = "Inclusive of all taxes",
   slug,
 }: ProgramCardProps) {
+  const rupees = (value: string) => Number(value.replace(/[^\d]/g, ""));
+  const saveAmount = rupees(offer.was) - rupees(price);
+
   // Figma draws the card stroke inside the frame, so a CSS border would add
   // 2px to the auto height; an inset ring paints the same 1px line without
   // affecting layout.
@@ -124,6 +127,16 @@ export function ProgramCard({
             button 40, which is where the node's y of 2 comes from. */}
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col">
+            <span className="flex items-center gap-sm">
+              <s className="m-body-s-regular text-textcolor-grey-500-disabled">
+                {offer.was}
+              </s>
+              {saveAmount > 0 && (
+                <span className="m-title-s-semibold text-textcolor-green-700">
+                  Save ₹{saveAmount.toLocaleString("en-IN")}
+                </span>
+              )}
+            </span>
             <p className="m-title-l-medium text-textcolor-grey-900-primary xl:d-title-s-semibold">
               {price}
             </p>
