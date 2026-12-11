@@ -50,7 +50,7 @@ export function ProgramCard({
           prices vary by city (the whole point of the city gate) and the tag
           copy is a live count, so baking either would mean regenerating
           three WebPs on every content change. */}
-      <div className="relative h-[106px] w-[312px] shrink-0 xl:w-[336px]">
+      <div className="relative h-[103.68px] w-[312px] shrink-0">
         {/* Composited at 3x (936x318) by scripts/build-program-banners.py —
             Figma only exports a node at its natural 312x106, which is soft on
             a retina screen. The intrinsic size lets next/image serve a
@@ -66,7 +66,7 @@ export function ProgramCard({
           width={936}
           height={318}
           sizes="(min-width: 1280px) 336px, 312px"
-          className="h-[106px] w-[312px] rounded-md object-cover xl:w-[336px]"
+          className="h-[103.68px] w-[312px] rounded-md object-cover"
         />
 
         {/* Figma puts this at top 56 on the two cards that carry a tag strip
