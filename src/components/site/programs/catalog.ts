@@ -307,3 +307,18 @@ export const HOME_OTHER = ["cult-elite"];
 export function findProgram(slug: string) {
   return PROGRAMS.find((p) => p.slug === slug);
 }
+
+/**
+ * PLACEHOLDER. Two stand-in cards that fill Other Programs on the homepage
+ * until real cards come from the backend. They reuse Cult Elite's card and
+ * banner, and Buy Now leads to Cult Elite's page. They are not in PROGRAMS,
+ * so /programs and the details pages are unaffected.
+ */
+const placeholderSource = findProgram("cult-elite");
+export const HOME_PLACEHOLDERS = placeholderSource
+  ? [1, 2].map((n) => ({
+      key: `placeholder-${n}`,
+      slug: placeholderSource.slug,
+      card: { ...placeholderSource.card, name: "Placeholder" },
+    }))
+  : [];

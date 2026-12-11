@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProgramCard } from "@/components/site/programs/ProgramCard";
-import { HOME_OTHER, findProgram } from "@/components/site/programs/catalog";
+import { HOME_OTHER, HOME_PLACEHOLDERS, findProgram } from "@/components/site/programs/catalog";
 
 /**
  * Other Programs — Figma "Health Verse Revamp_Sep26", node 1398:19477.
@@ -39,6 +39,11 @@ export function OtherPrograms() {
         <ul className="flex flex-col gap-xl xl:grid xl:grid-cols-3 xl:gap-3xl">
           {programs.map(({ slug, card }) => (
             <li key={slug}>
+              <ProgramCard {...card} slug={slug} />
+            </li>
+          ))}
+          {HOME_PLACEHOLDERS.map(({ key, slug, card }) => (
+            <li key={key}>
               <ProgramCard {...card} slug={slug} />
             </li>
           ))}
