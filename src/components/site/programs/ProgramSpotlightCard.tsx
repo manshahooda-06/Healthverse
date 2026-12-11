@@ -127,7 +127,8 @@ export function ProgramSpotlightCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-lg p-xl xl:min-w-0 xl:flex-1 xl:px-3xl xl:py-2xl">
+      <div className="flex flex-col gap-lg p-xl xl:min-w-0 xl:flex-1 xl:gap-4xl xl:px-3xl xl:py-2xl">
+        <div className="flex w-full flex-col gap-lg">
         <div className="flex w-full items-center gap-xs">
           <p className="m-title-l-semibold text-textcolor-grey-900-primary">
             {name}
@@ -146,11 +147,12 @@ export function ProgramSpotlightCard({
         {/* Figma gives this a raw #ebeef1 rather than a bound variable; it is
             gray-light-mode/50, one step up the ramp from the card's stroke. */}
         <span aria-hidden className="h-px w-full shrink-0 bg-gray-light-mode-50" />
+        </div>
 
         <div className="flex flex-col gap-xs xl:gap-lg">
-          {/* `xl:block` dissolves this row at 1280, which drops the price and
-              the CTA onto their own lines. */}
-          <div className="flex w-full items-end justify-between xl:block">
+          {/* At 1280 the price and the CTA sit side by side, the CTA on the
+              right, vertically centred against the price block. */}
+          <div className="flex w-full items-end justify-between xl:items-center">
             <div className="flex flex-col">
               <span className="flex items-center gap-sm">
                 <s className="m-body-s-regular text-textcolor-grey-500-disabled">
@@ -187,24 +189,22 @@ export function ProgramSpotlightCard({
             <div className="xl:hidden">
               <Button label="Buy Now" href={href} size="md" aria-label={cta} />
             </div>
+
+            {/* 1280 uses `xl` — padding 20/12 on radius 10, with a 16/24
+                label — on the right of the price row. */}
+            <div className="hidden xl:block">
+              <Button
+                label="Buy Now"
+                href={href}
+                size="xl"
+                aria-label={cta}
+              />
+            </div>
           </div>
 
           <p className="m-body-s-regular text-textcolor-grey-700-secondary xl:hidden">
             {taxNote}
           </p>
-
-          {/* 1280 takes the whole width at `xl` — padding 20/12 on radius 10,
-              with a 16/24 label. Separate from the one above rather than a
-              responsive size, because it changes slot as well as size. */}
-          <div className="hidden xl:block">
-            <Button
-              label="Buy Now"
-              href={href}
-              size="xl"
-              fullWidth
-              aria-label={cta}
-            />
-          </div>
         </div>
       </div>
     </article>

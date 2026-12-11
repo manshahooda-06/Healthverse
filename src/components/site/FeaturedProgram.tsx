@@ -29,7 +29,7 @@ export function FeaturedProgram() {
         Featured Program
       </h2>
 
-      <div className="xl:max-w-[720px]">
+      <div>
         <ProgramSpotlightCard {...program.spotlight} slug={program.slug} />
       </div>
     </section>
